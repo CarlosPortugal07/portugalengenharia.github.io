@@ -454,6 +454,214 @@ footer {
 @media(prefers-reduced-motion: reduce) {
   * { animation: none !important; scroll-behavior: auto; }
 }
+  
+/* =========================================
+   7PE — IDENTIDADE VISUAL PREMIUM
+   ========================================= */
+
+.hero-image {
+  background-image: url("assets/Painel Elétrico Industrial com Energia Verde-1.png");
+  background-position: center right;
+  background-size: cover;
+  animation: cinematicZoom 25s ease-in-out infinite alternate;
+}
+
+.hero {
+  min-height: 760px;
+}
+
+.hero-overlay {
+  background: linear-gradient(
+    90deg,
+    rgba(3,9,6,.98) 0%,
+    rgba(3,9,6,.92) 22%,
+    rgba(3,9,6,.55) 48%,
+    rgba(3,9,6,.08) 100%
+  );
+}
+
+@keyframes cinematicZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* Remove os traçados geométricos provisórios */
+
+.energy-flow {
+  display: none;
+}
+
+/* Serviços com imagens cinematográficas */
+
+.service {
+  min-height: 350px;
+  isolation: isolate;
+  background: #07110b;
+  justify-content: flex-end;
+  border-radius: 8px;
+}
+
+.service::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-size: cover;
+  background-position: center;
+  transition: transform .7s ease;
+}
+
+.service::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    0deg,
+    rgba(3,10,6,.99) 0%,
+    rgba(3,10,6,.85) 30%,
+    rgba(3,10,6,.25) 75%,
+    rgba(3,10,6,.05) 100%
+  );
+}
+
+.service:hover::before {
+  transform: scale(1.08);
+}
+
+.service:nth-child(1)::before {
+  background-image: url("assets/Energia Solar ao Entardecer-2.png");
+}
+
+.service:nth-child(2)::before {
+  background-image: url("assets/Painel Elétrico Industrial Iluminado em Verde-3.png");
+}
+
+.service:nth-child(3)::before {
+  background-image: url("assets/Inspeção Forense de Circuitos Eletrônicos-4.png");
+}
+
+.service:nth-child(4)::before {
+  background-image: url("assets/Painel Elétrico com Brilhos Esmeralda-5.png");
+}
+
+.service:nth-child(5)::before {
+  background-image: url("assets/Painel Elétrico Industrial Iluminado em Verde-3.png");
+}
+
+.service:nth-child(6)::before {
+  background-image: url("assets/Manutenção Elétrica com Iluminação Verde-6.png");
+}
+
+.service-number {
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px #00e58b;
+}
+
+.service h3 {
+  color: #ffffff;
+}
+
+.service p {
+  color: #d1ded5;
+}
+
+.service-link {
+  margin-top: 0;
+}
+
+.service:hover {
+  border-color: #00e58b;
+  box-shadow: 0 0 28px rgba(0,229,139,.20);
+}
+
+/* Banner exclusivo de energia solar */
+
+.solar-banner {
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(3,12,7,.98),
+      rgba(3,12,7,.75) 40%,
+      rgba(3,12,7,.10)
+    ),
+    url("assets/Energia Solar ao Entardecer-2.png")
+    center / cover no-repeat;
+}
+
+/* Iluminação institucional */
+
+.stats {
+  background: linear-gradient(
+    90deg,
+    #060e09,
+    #10291c,
+    #060e09
+  );
+}
+
+.stat strong {
+  text-shadow: 0 0 20px rgba(0,229,139,.30);
+}
+
+.button {
+  transition: all .3s ease;
+}
+
+.button:hover {
+  box-shadow: 0 0 25px rgba(0,229,139,.45);
+}
+
+/* Responsividade */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 650px;
+  }
+
+  .hero-image {
+    background-position: 65% center;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(3,9,6,.95),
+      rgba(3,9,6,.65)
+    );
+  }
+}
+
+@media (max-width: 550px) {
+  .hero {
+    min-height: 600px;
+  }
+
+  .service {
+    min-height: 320px;
+  }
+
+  .solar-banner {
+    min-height: 420px;
+    background-position: 65% center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-image {
+    animation: none;
+  }
+
+  .service::before {
+    transition: none;
+  }
+}
+
 </style>
 </head>
 
