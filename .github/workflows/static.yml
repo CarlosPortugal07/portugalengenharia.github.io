@@ -1,3 +1,4 @@
+
 # Build and deploy Portugal Engenharia to GitHub Pages
 name: Deploy Portugal Engenharia
 
@@ -51,6 +52,23 @@ jobs:
             cp -R carlos-portugal/portfolio dist/public/carlos-portugal/portfolio
           fi
 
+      - name: Include new 7PE V2 website
+        run: |
+          if [ -d v2 ]; then
+            mkdir -p dist/public/v2
+            cp -R v2/. dist/public/v2/
+            test -f dist/public/v2/index.html
+            echo "7PE V2 included successfully"
+          fi
+
+      - name: Include 7PE visual assets
+        run: |
+          for file in "Logo.png" "hero-solar-panels.png" "favicon.ico.png"; do
+            if [ -f "$file" ] && [ ! -f "dist/public/$file" ]; then
+              cp "$file" "dist/public/$file"
+            fi
+          done
+
       - name: Preserve custom domain
         run: |
           if [ -f CNAME ]; then cp CNAME dist/public/CNAME; fi
@@ -73,3 +91,4 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
