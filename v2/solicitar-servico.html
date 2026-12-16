@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Solicite atendimento para projetos elétricos, perícias, instalações, regularização e manutenção com a Portugal Engenharia Elétrica.">
+<meta name="theme-color" content="#080e0b">
+<title>Solicitar atendimento | 7PE Portugal Engenharia Elétrica</title>
+<link rel="icon" href="../favicon.ico.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<style>
+:root{color-scheme:dark;--bg:#080e0b;--panel:#101d16;--green:#00dc89;--white:#f1f7f3;--muted:#a9bdb1;--border:#294336}
+*,*:before,*:after{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.6 Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}
+header{position:relative;border-bottom:1px solid var(--border);background:#080e0b}.nav{width:min(1380px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0}.logo{width:260px;max-width:100%;height:auto;display:block}.nav a{font-size:13px;font-weight:700}.nav a:hover,.contact-links a:hover{color:var(--green)}.nav-links{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+main{width:min(1240px,90%);margin:0 auto;padding:62px 0 72px;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:42px;align-items:start}
+.service-hero{min-height:610px;position:relative;isolation:isolate;border-radius:15px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:flex-end;background:#0b1c13}
+.service-hero:before{content:"";position:absolute;inset:0;background-image:var(--service-img);background-position:center;background-size:cover;z-index:-2}
+.service-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#080e0b12 0%,#080e0b50 30%,#080e0bef 70%,#080e0b 100%);z-index:-1}
+.service-hero[data-service="projetos"]{--service-img:url("assets/Painel Elétrico Industrial Iluminado em Verde-3.png")}
+.service-hero[data-service="pericias"]{--service-img:url("assets/Inspeção Forense de Circuitos Eletrônicos-4.png")}
+.service-hero[data-service="instalacoes"]{--service-img:url("assets/Painel Elétrico com Brilhos Esmeralda-5.png")}
+.service-hero[data-service="regularizacao"]{--service-img:url("assets/Painel Elétrico Industrial Iluminado em Verde-3.png")}
+.service-hero[data-service="manutencao"]{--service-img:url("assets/Manutenção Elétrica com Iluminação Verde-6.png")}
+.service-hero[data-service="outros"],.service-hero[data-service=""]{--service-img:url("assets/Painel Elétrico Industrial com Energia Verde-1.png")}
+.hero-copy{padding:36px;max-width:100%}.eyebrow{font-size:12px;letter-spacing:2.3px;font-weight:800;text-transform:uppercase;color:var(--green);margin-bottom:15px}h1{font-size:clamp(31px,4vw,50px);line-height:1.17;letter-spacing:-.04em;margin:0 0 16px;font-weight:800;overflow-wrap:anywhere}.hero-copy p{color:#c8d4ce;margin:0;max-width:430px}.hero-copy .line{width:54px;height:3px;background:var(--green);margin:28px 0 20px}.hero-note{font-size:14px;color:#d2e9da!important}
+.panel{background:linear-gradient(145deg,#14231a,#101d16 55%);padding:clamp(22px,3vw,38px);border:1px solid var(--border);border-radius:15px}.panel h2{font-size:clamp(24px,3vw,31px);line-height:1.2;margin:0 0 8px;letter-spacing:-.025em}.subtitle{color:var(--muted);font-size:14px;margin:0 0 26px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 16px}.field{min-width:0;display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}label{font-size:13px;font-weight:700;color:#e8f1eb}
+input,select,textarea{font:inherit;font-size:15px;min-width:0;width:100%;padding:14px 13px;border:1px solid #355044;border-radius:6px;background:#080e0b;color:var(--white);outline:none;transition:border-color .18s ease;min-height:52px}input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:0 0 0 2px #00dc8918}input::placeholder,textarea::placeholder{color:#7f968a}textarea{resize:vertical;min-height:138px;max-height:360px;line-height:1.6}.counter{text-align:right;color:#9fb4a7;font-size:11px}.consent{display:flex;align-items:flex-start;gap:10px;font-weight:600;font-size:12px;line-height:1.6}.consent input{width:17px;height:17px;min-height:0;flex:0 0 auto;margin:3px 0 0;accent-color:var(--green)}.button{width:100%;padding:17px;border:1px solid var(--green);background:var(--green);color:#06160d;font:inherit;font-size:14px;font-weight:800;border-radius:6px;cursor:pointer;transition:background .2s,box-shadow .2s}.button:hover:not(:disabled){background:#26e69b;box-shadow:0 0 26px #00dc8930}.button:disabled{opacity:.55;cursor:default}.status{padding:12px 14px;border:1px solid var(--border);border-radius:7px;background:#080e0b;color:var(--muted);font-size:13px;margin:0}.status[data-state="success"]{border-color:#228155;color:#a4f5c3}.status[data-state="error"],.status[data-state="warning"]{border-color:#8f6939;color:#ffdaa3}.status[data-state="loading"]:before{content:"";display:inline-block;width:13px;height:13px;border-radius:50%;border:2px solid #597267;border-top-color:var(--green);margin-right:8px;vertical-align:-2px;animation:spin .9s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}[hidden]{display:none!important}.cf-turnstile{max-width:100%;overflow:hidden}.contact-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:22px;padding-top:20px;border-top:1px solid var(--border);font-size:13px;color:#a4d8ba}.solar-link{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:14px;border:1px solid var(--border);border-radius:9px;padding:18px 22px;color:var(--muted);font-size:14px}.solar-link a{font-weight:800;color:var(--green)}footer{padding:20px 5% 36px;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}.frames{display:none}.success-panel{margin:8px 0 24px;padding:20px;border:1px solid #278555;border-radius:9px;background:#0c2b1c;color:#e2f5e9}.success-panel h2{font-size:23px;color:#b3f8d0}.success-panel p{font-size:14px;margin:10px 0}.secondary-button{background:none;border:1px solid #4b7960;color:#a5f5c6;padding:9px 15px;border-radius:6px;font:inherit;font-size:13px;cursor:pointer}.secondary-button:hover{background:#1d3a2b}
+@media(max-width:900px){main{grid-template-columns:1fr;gap:24px;padding:32px 0}.service-hero{min-height:370px}.hero-copy{padding:26px}.nav{padding:16px 0}.logo{width:210px}.nav-links{gap:14px}.solar-link{grid-column:auto}}@media(max-width:500px){main{width:calc(100% - 28px);padding:20px 0 36px}.nav{width:calc(100% - 28px);gap:12px;align-items:flex-start}.logo{width:168px}.nav-links{gap:6px;flex-direction:column;align-items:flex-end;font-size:12px}.service-hero{min-height:300px}.hero-copy{padding:22px}.hero-copy .line{margin:18px 0 14px}.hero-note{font-size:12px!important}.panel{padding:21px}.form-grid{grid-template-columns:1fr;gap:16px}.solar-link{align-items:flex-start;flex-direction:column}footer{padding:20px 14px}.cf-turnstile{overflow:visible}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><nav class="nav"><a href="./" aria-label="Início da Portugal Engenharia"><img class="logo" src="../Logo.png" alt="Portugal Engenharia Elétrica"></a><div class="nav-links"><a href="./#solucoes">Nossas soluções</a><a href="../carlos-portugal/portfolio/">Portfólio</a></div></nav></header>
+<main>
+<section class="service-hero" id="serviceHero" data-service="">
+<div class="hero-copy">
+<div class="eyebrow">Portugal Engenharia Elétrica</div>
+<h1 id="serviceTitle">Engenharia para o seu próximo projeto.</h1>
+<p id="serviceDescription">Conte-nos o que você precisa. Nossa equipe avaliará sua solicitação e retornará para conversar sobre a melhor solução.</p>
+<div class="line"></div>
+<p class="hero-note">Atendimento a residências, empresas e indústrias.</p>
+</div>
+</section>
+<section class="panel" aria-labelledby="formTitle">
+<h2 id="formTitle">Solicite atendimento</h2>
+<p class="subtitle">Preencha seus dados e descreva brevemente a sua necessidade. Retornaremos pelo contato informado.</p>
+<div class="success-panel" id="successPanel" hidden><h2>Solicitação registrada!</h2><p id="successMessage"></p><button class="secondary-button" id="newRequest" type="button">Enviar outra solicitação</button></div>
+<form id="serviceForm" method="post" action="https://script.google.com/macros/s/AKfycbzYHloeQAjjL0GVsmcCPcl-xSz5O8rUqWbiodoQWiPoyElqsS9mOn4H8tMh-nC7Zmjh/exec" target="serviceResponse">
+<input type="hidden" name="acao" value="atendimento"><input type="hidden" name="request_id" id="requestId">
+<div class="form-grid">
+<div class="field full"><label for="servico">Qual serviço você precisa? *</label><select id="servico" name="servico" required><option value="">Selecione o serviço</option><option value="projetos">Projetos elétricos</option><option value="pericias">Perícias e laudos</option><option value="instalacoes">Instalações elétricas</option><option value="regularizacao">Regularização</option><option value="manutencao">Manutenção e inspeções</option><option value="outros">Outros serviços</option></select></div>
+<div class="field full"><label for="nome">Nome completo / empresa *</label><input type="text" name="nome" id="nome" autocomplete="name" placeholder="Seu nome ou razão social" minlength="2" maxlength="120" required></div>
+<div class="field"><label for="whatsapp">WhatsApp com DDD *</label><input type="tel" name="whatsapp" id="whatsapp" placeholder="(19) 99999-9999" autocomplete="tel" maxlength="30" required></div>
+<div class="field"><label for="email">E-mail (opcional)</label><input type="email" name="email" id="email" autocomplete="email" placeholder="seu@email.com.br" maxlength="254"></div>
+<div class="field full"><label for="cidade">Cidade / UF *</label><input name="cidade" id="cidade" placeholder="Valinhos - SP" autocomplete="address-level2" minlength="2" maxlength="120" required></div>
+<div class="field full"><label for="descricao">Descreva sua necessidade *</label><textarea id="descricao" name="descricao" minlength="10" maxlength="2000" placeholder="Ex.: preciso de um projeto elétrico para uma residência em construção..." required></textarea><span class="counter" id="counter">0 / 2000</span></div>
+<div class="field full"><label class="consent"><input type="checkbox" name="consentimento" value="sim" required><span>Autorizo o uso dos dados informados para análise desta solicitação e contato comercial referente ao atendimento.</span></label></div>
+<div class="field full"><div class="cf-turnstile" data-sitekey="0x4AAAAAAGyuZT7QFqgUtY7O" data-theme="dark" data-language="pt-br" data-size="flexible" data-action="atendimento"></div>
+<button class="button" id="submit" type="submit" disabled>Enviar solicitação &rarr;</button>
+<p class="status" id="status" role="status" aria-live="polite">Verificando disponibilidade do atendimento on-line...</p>
+<button class="secondary-button" id="retryReady" type="button" hidden>Verificar novamente</button>
+<noscript><p>Para enviar pelo formulário, ative o JavaScript. Você também pode falar conosco pelos canais abaixo.</p></noscript>
+</div>
+</div>
+</form>
+<div class="contact-links"><a href="https://wa.me/5519995454370" target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp &rarr;</a><a href="mailto:vendas@portugalengenharia.com.br">Enviar e-mail &rarr;</a></div>
+</section>
+<div class="solar-link"><span>Quer estimar sua economia de energia elétrica?</span><a href="energia-solar.html#simulador">Simular energia solar &rarr;</a></div>
+</main>
+<footer><span>Portugal Engenharia Elétrica | Valinhos - SP</span><span>Soluções elétricas inteligentes.</span></footer>
+<div class="frames" aria-hidden="true"><iframe name="serviceResponse" id="serviceResponse" title="Confirmação do atendimento"></iframe><iframe id="readyFrame" title="Disponibilidade do serviço"></iframe></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const endpoint=$('serviceForm').action;
+const services={
+ projetos:{title:'Projetos elétricos',description:'Dimensionamento, documentação e soluções de infraestrutura em baixa e média tensão.',placeholder:'Ex.: projeto elétrico para uma residência, galpão, comércio ou ampliação de capacidade...'},
+ pericias:{title:'Perícias e laudos técnicos',description:'Investigação de falhas, avaliações e documentação técnica com responsabilidade e imparcialidade.',placeholder:'Ex.: descreva o equipamento, a instalação ou o problema que precisa ser avaliado. Não inclua dados sensíveis de terceiros.'},
+ instalacoes:{title:'Instalações elétricas',description:'Execução de infraestrutura elétrica, adequações e instalações residenciais, comerciais e industriais.',placeholder:'Ex.: instalação nova ou reforma, tipo de imóvel, equipamentos e escopo desejado...'},
+ regularizacao:{title:'Regularização de instalações',description:'Avaliação de adequações técnicas, documentação e conformidade das instalações elétricas.',placeholder:'Ex.: regularização de padrão de entrada, documentação, adequação da instalação...'},
+ manutencao:{title:'Manutenção e inspeções',description:'Diagnóstico técnico, prevenção de falhas e avaliação da confiabilidade dos sistemas elétricos.',placeholder:'Ex.: falhas, quedas de energia, aquecimento, inspeção ou manutenção preventiva...'},
+ outros:{title:'Engenharia elétrica especializada',description:'Conte-nos sobre seu desafio para avaliarmos a solução técnica adequada.',placeholder:'Descreva brevemente sua necessidade de engenharia elétrica.'}
+};
+const form=$('serviceForm'),button=$('submit'),status=$('status');
+let pronto=false, enviando=false, readyId='', requestId='', readyTimer=null, sendTimer=null;
+function nonce(){if(!window.crypto||typeof crypto.getRandomValues!=='function')return '';return Array.from(crypto.getRandomValues(new Uint8Array(16)),v=>v.toString(16).padStart(2,'0')).join('');}
+function trusted(origin){try{const u=new URL(origin);return u.protocol==='https:'&&(u.hostname==='script.google.com'||u.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/i.test(u.hostname));}catch(_){return false;}}
+function exibir(state,msg){status.hidden=!msg;status.dataset.state=state;status.textContent=msg;}
+function selected(){const k=$('servico').value;return Object.prototype.hasOwnProperty.call(services,k)?k:'';}
+function updateService(){
+ const k=selected(),s=services[k];$('serviceHero').dataset.service=k;
+ $('serviceTitle').textContent=s?s.title:'Engenharia para o seu próximo projeto.';
+ $('serviceDescription').textContent=s?s.description:'Conte-nos o que você precisa. Nossa equipe avaliará sua solicitação e retornará para conversar sobre a melhor solução.';
+ $('descricao').placeholder=s?s.placeholder:'Descreva brevemente sua necessidade de engenharia elétrica.';
+}
+const requested=new URLSearchParams(location.search).get('servico');
+if(Object.prototype.hasOwnProperty.call(services,requested))$('servico').value=requested;
+$('servico').addEventListener('change',updateService);updateService();
+$('descricao').addEventListener('input',()=>$('counter').textContent=$('descricao').value.length+' / 2000');
+function checkReady(){
+ if(enviando)return;clearTimeout(readyTimer);pronto=false;button.disabled=true;$('retryReady').hidden=true;readyId=nonce();
+ if(!readyId){exibir('warning','Este navegador não oferece suporte ao envio seguro. Use o WhatsApp ou e-mail abaixo.');return;}
+ exibir('loading','Verificando disponibilidade do atendimento on-line...');
+ const u=new URL(endpoint);u.searchParams.set('atendimento_ready','1');u.searchParams.set('rid',readyId);$('readyFrame').src=u.href;
+ readyTimer=setTimeout(()=>{exibir('warning','O envio on-line está temporariamente indisponível. Você pode falar conosco pelo WhatsApp ou e-mail abaixo.');$('retryReady').hidden=false;},12000);
+}
+function release(){
+ clearTimeout(sendTimer);enviando=false;requestId='';button.disabled=!pronto;button.textContent='Enviar solicitação →';form.removeAttribute('aria-busy');
+ if(window.turnstile){try{window.turnstile.reset();}catch(_){}}
+}
+window.addEventListener('message',event=>{
+ const d=event.data;if(!trusted(event.origin)||!d)return;
+ if(d.tipo==='7PE_ATENDIMENTO_READY'&&readyId&&d.requestId===readyId&&d.ok===true){
+  clearTimeout(readyTimer);readyId='';pronto=true;$('retryReady').hidden=true;button.disabled=enviando;exibir('','');return;
+ }
+ if(!enviando||d.tipo!=='7PE_ATENDIMENTO_RESULTADO'||d.requestId!==requestId||!['sucesso','aviso','erro'].includes(d.estado)||typeof d.mensagem!=='string')return;
+ release();
+ if(d.estado==='sucesso'){const anterior=selected();form.reset();$('servico').value=anterior;updateService();$('counter').textContent='0 / 2000';form.hidden=true;$('successMessage').textContent=d.mensagem;$('successPanel').hidden=false;$('successPanel').scrollIntoView({behavior:'smooth',block:'center'});}
+ else exibir(d.estado==='aviso'?'warning':'error',d.mensagem);
+});
+form.addEventListener('submit',e=>{
+ if(!pronto||enviando){e.preventDefault();return;}
+ if(!selected()||$('nome').value.trim().length<2||$('cidade').value.trim().length<2||$('descricao').value.trim().length<10){e.preventDefault();exibir('error','Confira o serviço, nome, cidade e descrição da solicitação.');return;}
+ const phone=$('whatsapp').value.replace(/\D/g,'');if(!/^(?:\d{10,11}|55\d{10,11})$/.test(phone)){e.preventDefault();exibir('error','Informe um WhatsApp válido com DDD.');$('whatsapp').focus();return;}
+ const t=form.querySelector('[name="cf-turnstile-response"]');if(!t||!t.value){e.preventDefault();exibir('error','Conclua a verificação de segurança.');return;}
+ requestId=nonce();if(!requestId){e.preventDefault();exibir('error','Não foi possível preparar o envio seguro.');return;}
+ $('requestId').value=requestId;enviando=true;button.disabled=true;button.textContent='Enviando solicitação...';form.setAttribute('aria-busy','true');exibir('loading','Estamos encaminhando sua solicitação à equipe de engenharia.');
+ sendTimer=setTimeout(()=>{release();exibir('warning','A confirmação demorou além do esperado. Fale conosco pelo WhatsApp antes de enviar outra solicitação.');},90000);
+});
+$('retryReady').addEventListener('click',checkReady);
+$('newRequest').addEventListener('click',()=>{$('successPanel').hidden=true;form.hidden=false;exibir('','');$('servico').focus();});
+window.addEventListener('pageshow',e=>{if(e.persisted){release();checkReady();}});
+checkReady();
+</script>
+</body>
+</html>
