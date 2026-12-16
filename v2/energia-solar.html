@@ -249,6 +249,29 @@ label,legend {
 .proposal-frame { display:none; width:100%; min-height:180px; border:1px solid var(--border); border-radius:8px; margin-top:15px; background:#080e0b; }
 .proposal-frame.recovery { display:block; }
 
+/* Espera visual — iluminação progressiva de um módulo fotovoltaico. */
+.proposal-toast[data-state="processando"] { display:block; padding:22px; border-color:#278555; background:linear-gradient(135deg,#10271c,#0b1811); }
+.proposal-toast[data-state="processando"][hidden] { display:none; }
+.proposal-toast[data-state="processando"] .toast-result { display:none; }
+.toast-result { display:flex; gap:14px; align-items:flex-start; width:100%; }
+.toast-result[hidden] { display:none; }
+.toast-result > div { flex:1; min-width:0; }
+.solar-progress { display:grid; grid-template-columns:116px minmax(0,1fr); align-items:center; gap:18px; }
+.solar-progress[hidden] { display:none; }
+.solar-progress-copy strong { display:block; margin-bottom:5px; color:#f1f7f3; font-size:17px; line-height:1.35; }
+.solar-progress-copy p { color:#c4d9cd; font-size:13px; line-height:1.5; margin:0; min-height:58px; }
+.solar-module-wrap { position:relative; padding:4px 0 0; }
+.solar-module { display:grid; grid-template-columns:repeat(6,1fr); grid-template-rows:repeat(5,1fr); gap:2px; padding:5px; width:100%; aspect-ratio:1.23; border:2px solid #799485; border-radius:4px; background:#1b2924; box-shadow:0 0 0 3px #06130c,0 8px 18px #0008; transform:perspective(300px) rotateX(8deg); }
+.solar-cell { position:relative; border:1px solid #334f42; border-radius:2px; background:repeating-linear-gradient(0deg,#172b25 0,#172b25 3px,#29453b 4px,#172b25 5px); transition:background .45s,border .45s,box-shadow .45s; }
+.solar-cell:after {content:"";position:absolute;inset:0 47%;background:#91ae9b;opacity:.55}
+.solar-cell.lit { background:repeating-linear-gradient(0deg,#0a935b 0,#0a935b 3px,#35fba0 4px,#0a935b 5px); border-color:#47f1ab; box-shadow:0 0 8px #00dc8966; }
+.solar-progress-track { height:4px; border-radius:9px; background:#25392d; overflow:hidden; margin-top:13px; }
+.solar-progress-fill { height:100%; width:0; background:linear-gradient(90deg,#07884e,#00dc89,#b3ffce); border-radius:9px; transition:width .75s ease; box-shadow:0 0 14px #00dc89; }
+.solar-progress-hint { color:#a9bdb1; font-size:11px; margin:9px 0 0!important; min-height:0!important; }
+@media(max-width:480px){.proposal-toast[data-state="processando"]{padding:17px}.solar-progress{grid-template-columns:88px minmax(0,1fr);gap:14px}.solar-progress-copy strong{font-size:15px}.solar-progress-copy p{min-height:0;font-size:12px}.solar-progress-hint{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.solar-cell,.solar-progress-fill{transition:none}.solar-module{transform:none}}
+
+
 input,select {
   width:100%;
   background:#080e0b;
@@ -560,9 +583,21 @@ footer a {
 </p>
 </footer>
 <div class="proposal-toast" id="proposalToast" role="status" aria-live="polite" hidden>
+<div class="solar-progress" id="solarProgress" hidden>
+  <div class="solar-module-wrap" aria-hidden="true">
+    <div class="solar-module" id="solarModule"><span class="solar-cell" data-cell="0"></span><span class="solar-cell" data-cell="1"></span><span class="solar-cell" data-cell="2"></span><span class="solar-cell" data-cell="3"></span><span class="solar-cell" data-cell="4"></span><span class="solar-cell" data-cell="5"></span><span class="solar-cell" data-cell="6"></span><span class="solar-cell" data-cell="7"></span><span class="solar-cell" data-cell="8"></span><span class="solar-cell" data-cell="9"></span><span class="solar-cell" data-cell="10"></span><span class="solar-cell" data-cell="11"></span><span class="solar-cell" data-cell="12"></span><span class="solar-cell" data-cell="13"></span><span class="solar-cell" data-cell="14"></span><span class="solar-cell" data-cell="15"></span><span class="solar-cell" data-cell="16"></span><span class="solar-cell" data-cell="17"></span><span class="solar-cell" data-cell="18"></span><span class="solar-cell" data-cell="19"></span><span class="solar-cell" data-cell="20"></span><span class="solar-cell" data-cell="21"></span><span class="solar-cell" data-cell="22"></span><span class="solar-cell" data-cell="23"></span><span class="solar-cell" data-cell="24"></span><span class="solar-cell" data-cell="25"></span><span class="solar-cell" data-cell="26"></span><span class="solar-cell" data-cell="27"></span><span class="solar-cell" data-cell="28"></span><span class="solar-cell" data-cell="29"></span></div>
+    <div class="solar-progress-track"><div class="solar-progress-fill" id="solarFill"></div></div>
+  </div>
+  <div class="solar-progress-copy"><strong id="solarStageTitle">Preparando sua proposta</strong>
+    <p id="solarStageText">Suas informações foram enviadas. Estamos preparando sua análise.</p>
+    <p class="solar-progress-hint">Aguarde nesta página. O tempo de geração pode variar.</p>
+  </div>
+</div>
+<div class="toast-result" id="toastResult">
 <span class="toast-icon" id="toastIcon" aria-hidden="true">✓</span>
 <div><strong id="toastTitle"></strong><p id="toastMessage"></p></div>
 <button type="button" id="toastClose" aria-label="Fechar mensagem">×</button>
+</div>
 </div>
 <script>
 const $ = id => document.getElementById(id);
@@ -587,7 +622,7 @@ const status=$('status');
 const frame=$('proposalResponse');
 const toast=$('proposalToast');
 const originalLabel=botao.textContent;
-let enviando=false, requestAtivo='', limiteTimer=null, toastTimer=null;
+let enviando=false, requestAtivo='', limiteTimer=null, toastTimer=null, progressoTimer=null, inicioEspera=0, ultimoEstagio=-1;
 
 function preferenciaSelecionada(){
   return form.querySelector('input[name="preferencia"]:checked')?.value || '';
@@ -608,10 +643,55 @@ function ajustarCanal(){
 form.querySelectorAll('input[name="preferencia"]').forEach(input=>input.addEventListener('change',ajustarCanal));
 ajustarCanal();
 
+
+// Animação ilustrativa de espera: o servidor, não o relógio, confirma a conclusão.
+const etapasEspera=[
+  {seg:0,titulo:'Informações enviadas',texto:'Suas informações foram enviadas. Estamos preparando sua análise.'},
+  {seg:5,titulo:'Analisando seu consumo',texto:'Estamos analisando os dados para propor a melhor solução de energia solar para você.'},
+  {seg:14,titulo:'Dimensionando sua solução',texto:'Estamos preparando o dimensionamento e os dados da sua proposta personalizada.'},
+  {seg:28,titulo:'Preparando sua proposta',texto:'Estamos organizando os detalhes técnicos e a estimativa de economia.'},
+  {seg:45,titulo:'Estamos quase lá!',texto:'Aguarde a confirmação. Sua proposta está sendo preparada.'},
+  {seg:75,titulo:'Mais um pouquinho',texto:'O processamento está levando um pouco mais de tempo. Você não precisa enviar seus dados novamente.'},
+  {seg:150,titulo:'Ainda estamos processando',texto:'A confirmação está demorando. Continue nesta página enquanto aguardamos o retorno do servidor.'}
+];
+function atualizarEspera(){
+  const segundos=(Date.now()-inicioEspera)/1000;
+  let estagio=0;
+  etapasEspera.forEach((etapa,i)=>{if(segundos>=etapa.seg)estagio=i;});
+  if(estagio!==ultimoEstagio){
+    ultimoEstagio=estagio;
+    $('solarStageTitle').textContent=etapasEspera[estagio].titulo;
+    $('solarStageText').textContent=etapasEspera[estagio].texto;
+  }
+  // Sem percentual fictício: a indicação visual para antes da conclusão real.
+  const preenchimento=Math.min(90,6+84*(1-Math.exp(-segundos/23)));
+  const celulas=$('solarModule').querySelectorAll('.solar-cell');
+  celulas.forEach((celula,i)=>celula.classList.toggle('lit',i<Math.floor(preenchimento*celulas.length/100)));
+  $('solarFill').style.width=preenchimento+'%';
+}
+function iniciarEspera(){
+  clearTimeout(toastTimer);
+  clearInterval(progressoTimer);
+  inicioEspera=Date.now();ultimoEstagio=-1;
+  toast.dataset.state='processando';
+  $('solarProgress').hidden=false;
+  $('toastResult').hidden=true;
+  toast.hidden=false;
+  atualizarEspera();
+  progressoTimer=setInterval(atualizarEspera,800);
+}
+function pararEspera(){
+  clearInterval(progressoTimer);progressoTimer=null;
+  $('solarProgress').hidden=true;
+  $('toastResult').hidden=false;
+  if(toast.dataset.state==='processando')toast.hidden=true;
+}
+
 function exibirStatus(estado,mensagem,notificar=false){
   status.dataset.state=estado;
   status.textContent=mensagem;
   if(!notificar)return;
+  pararEspera();
   toast.dataset.state=estado;
   $('toastIcon').textContent=estado==='sucesso'?'✓':'!';
   $('toastTitle').textContent=estado==='sucesso'?'Solicitação concluída':estado==='aviso'?'Atenção':'Não foi possível concluir';
@@ -627,6 +707,7 @@ function resetTurnstile(){
   }
 }
 function liberarFormulario(){
+  pararEspera();
   enviando=false;
   botao.disabled=false;
   botao.textContent=originalLabel;
@@ -676,13 +757,12 @@ form.addEventListener('submit',function(event){
     frame.classList.remove('recovery');
     clearTimeout(limiteTimer);
     limiteTimer=setTimeout(()=>{
-      // Não presume sucesso ou reenvia automaticamente; exibe a resposta alternativa do servidor.
-      frame.classList.add('recovery');
-      exibirStatus('aviso','A confirmação está demorando. Confira o retorno abaixo e seu canal de recebimento antes de solicitar novamente.',true);
+      // Mantém o iframe oculto, inclusive em timeout; não reenvia automaticamente.
       liberarFormulario();
       requestAtivo='';
       resetTurnstile();
-    },150000);
+      exibirStatus('aviso','Não recebemos a confirmação a tempo. Confira seu e-mail e WhatsApp ou fale com a 7PE antes de solicitar novamente.',true);
+    },390000);
   } else {
     // Fallback: browser antigo usa o POST normal, sem inventar confirmação.
     $('requestId').value='';
@@ -691,6 +771,7 @@ form.addEventListener('submit',function(event){
   enviando=true;botao.disabled=true;form.setAttribute('aria-busy','true');
   botao.textContent='Gerando sua proposta personalizada...';
   exibirStatus('processando','Estamos preparando seu documento. Aguarde e não feche esta página.');
+  iniciarEspera();
 });
 window.addEventListener('pageshow',function(event){
   if(event.persisted){
@@ -702,4 +783,5 @@ window.addEventListener('pageshow',function(event){
 </script>
  </body>
 </html>
+
 
