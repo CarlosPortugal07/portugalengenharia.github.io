@@ -1,0 +1,799 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>7PE | Portugal Engenharia Elétrica</title>
+<meta name="description" content="Engenharia elétrica, energia solar, projetos, perícias e soluções inteligentes em Valinhos e região.">
+
+<link rel="icon" href="../favicon.ico.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --black: #060c09;
+  --dark: #0b1812;
+  --green: #00e58b;
+  --green-dark: #123d2b;
+  --white: #f4f8f5;
+  --muted: #9aafa3;
+  --border: rgba(109, 205, 157, .18);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'Manrope', Arial, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1380px, 90%);
+  margin: auto;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(6,12,9,.94);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--border);
+}
+
+nav {
+  min-height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.logo img {
+  width: 150px;
+  max-height: 70px;
+  object-fit: contain;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.menu a:hover { color: var(--green); }
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 25px;
+  border: 1px solid var(--green);
+  border-radius: 5px;
+  background: var(--green);
+  color: #04130b;
+  font-size: 13px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.button:hover {
+  box-shadow: 0 0 30px #00e58b44;
+  transform: translateY(-2px);
+}
+
+.button-outline {
+  background: transparent;
+  color: var(--white);
+  border-color: #547264;
+}
+
+.hero {
+  position: relative;
+  min-height: 700px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  background: url('../hero-solar-panels.png')
+    center right / cover no-repeat;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: linear-gradient(
+    90deg,
+    #060c09 5%,
+    rgba(6,12,9,.95) 25%,
+    rgba(6,12,9,.65) 55%,
+    rgba(6,12,9,.12) 100%
+  );
+}
+
+.hero-content {
+  max-width: 760px;
+  padding: 90px 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--green);
+  text-transform: uppercase;
+  margin-bottom: 25px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 35px;
+  height: 2px;
+  background: var(--green);
+  box-shadow: 0 0 12px var(--green);
+}
+
+h1, h2, h3 {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  line-height: 1.12;
+}
+
+h1 {
+  font-size: clamp(45px, 6vw, 88px);
+  letter-spacing: -3px;
+  margin-bottom: 26px;
+}
+
+h1 span { color: var(--green); }
+
+.hero p {
+  max-width: 570px;
+  font-size: 17px;
+  color: #bdcec4;
+  margin-bottom: 35px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.energy-flow {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.energy-base {
+  fill: none;
+  stroke: #00e58b;
+  stroke-width: 1;
+  opacity: .25;
+}
+
+.energy-pulse {
+  fill: none;
+  stroke: #9bffce;
+  stroke-width: 2;
+  stroke-dasharray: 45 1200;
+  filter: drop-shadow(0 0 8px #00ff99);
+  animation: energy 7s linear infinite;
+}
+
+@keyframes energy {
+  from { stroke-dashoffset: 1250; }
+  to { stroke-dashoffset: -1250; }
+}
+
+.stats {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: #0a1510;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+}
+
+.stat {
+  padding: 30px 20px;
+  text-align: center;
+  border-right: 1px solid var(--border);
+}
+
+.stat:last-child { border-right: 0; }
+
+.stat strong {
+  display: block;
+  color: var(--green);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 34px;
+}
+
+.stat small {
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+section { padding: 95px 0; }
+
+.section-title {
+  max-width: 750px;
+  margin-bottom: 45px;
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 54px);
+  letter-spacing: -1.5px;
+  margin-bottom: 18px;
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
+
+.service {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 290px;
+  padding: 32px;
+  background: linear-gradient(145deg,#13251b,#09120d);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: .35s;
+}
+
+.service:hover {
+  border-color: var(--green);
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px #00e58b12;
+}
+
+.service-number {
+  color: var(--green);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 35px;
+}
+
+.service h3 {
+  font-size: 25px;
+  margin-bottom: 14px;
+}
+
+.service p {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.service-link {
+  margin-top: auto;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.solar-card {
+  background:
+    linear-gradient(0deg,#07150ef5,#07150e55),
+    url('../hero-solar-panels.png') center / cover;
+}
+
+.solar-banner {
+  background:
+    linear-gradient(90deg,#06120bf5,#06120b55),
+    url('../hero-solar-panels.png') center / cover;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 70px 6%;
+}
+
+.solar-banner p {
+  max-width: 550px;
+  color: #c4d6cb;
+  margin-bottom: 30px;
+}
+
+.about {
+  background: #0b1812;
+  border-block: 1px solid var(--border);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.about p {
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.technical-panel {
+  padding: 35px;
+  border: 1px solid var(--border);
+  background: #060e09;
+  border-radius: 8px;
+}
+
+.technical-panel h3 {
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.technical-item {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+  color: #b7cbbf;
+  font-size: 14px;
+}
+
+.technical-item::before {
+  content: '✓';
+  color: var(--green);
+  margin-right: 12px;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  padding: 45px 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.footer-grid {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  color: white;
+  border: 0;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.preview-note {
+  padding: 9px 5%;
+  background: #14251a;
+  color: #b8d3c2;
+  text-align: center;
+  font-size: 11px;
+}
+
+@media(max-width: 900px) {
+  .mobile-toggle { display: block; }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 88px;
+    left: 0;
+    right: 0;
+    padding: 25px;
+    background: #0b1812;
+    flex-direction: column;
+  }
+
+  .menu.open { display: flex; }
+
+  .services-grid { grid-template-columns: repeat(2,1fr); }
+
+  .about-grid { grid-template-columns: 1fr; }
+
+  .hero { min-height: 620px; }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,#060c09ee,#060c0977
+    );
+  }
+
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width: 550px) {
+  h1 { letter-spacing: -1.5px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .hero-content { padding: 65px 0; }
+  .hero p { font-size: 15px; }
+  section { padding: 60px 0; }
+  .actions .button { width: 100%; }
+  .solar-banner { padding: 35px 22px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  * { animation: none !important; scroll-behavior: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="preview-note">
+  7PE — Nova identidade institucional em desenvolvimento
+</div>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="#inicio">
+      <img src="../Logo.png" alt="Portugal Engenharia Elétrica">
+    </a>
+
+    <button class="mobile-toggle"
+      aria-label="Abrir menu"
+      aria-expanded="false"
+      onclick="toggleMenu(this)">☰</button>
+
+    <div class="menu" id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#solucoes">Soluções</a>
+      <a href="#solar">Energia Solar</a>
+      <a href="#empresa">A 7PE</a>
+      <a href="../carlos-portugal/portfolio/">Portfólio</a>
+      <a href="#contato" class="button">Fale com a engenharia</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="inicio">
+
+  <div class="hero-image"></div>
+  <div class="hero-overlay"></div>
+
+  <svg class="energy-flow"
+    viewBox="0 0 1440 700"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true">
+
+    <path class="energy-base"
+      d="M1440 150 H1200 L1100 250 H960 L840 370 V510 H650"/>
+
+    <path class="energy-pulse"
+      d="M1440 150 H1200 L1100 250 H960 L840 370 V510 H650"/>
+
+    <path class="energy-base"
+      d="M1440 550 H1200 L1100 450 H990 V340 H850"/>
+
+    <path class="energy-pulse"
+      style="animation-delay:-3s"
+      d="M1440 550 H1200 L1100 450 H990 V340 H850"/>
+
+  </svg>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="eyebrow">
+        Engenharia de alta performance
+      </div>
+
+      <h1>
+        Engenharia que<br>
+        transforma<br>
+        <span>energia em futuro.</span>
+      </h1>
+
+      <p>
+        Tecnologia, precisão e responsabilidade técnica.
+        Desenvolvemos soluções elétricas inteligentes
+        para residências, empresas e indústrias.
+      </p>
+
+      <div class="actions">
+        <a class="button" href="#solucoes">
+          Explore nossas soluções →
+        </a>
+
+        <a class="button button-outline" href="#solar">
+          Simular energia solar →
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="container stats-grid">
+
+    <div class="stat">
+      <strong>14+</strong>
+      <small>Anos de experiência profissional</small>
+    </div>
+
+    <div class="stat">
+      <strong>BT / MT</strong>
+      <small>Engenharia elétrica</small>
+    </div>
+
+    <div class="stat">
+      <strong>25 anos</strong>
+      <small>Projeção financeira solar</small>
+    </div>
+
+    <div class="stat">
+      <strong>360°</strong>
+      <small>Visão integrada de engenharia</small>
+    </div>
+
+  </div>
+</div>
+
+<section id="solucoes">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="eyebrow">Nossas especialidades</div>
+      <h2>Grandes soluções começam com engenharia.</h2>
+      <p>
+        Conhecimento técnico aplicado às necessidades
+        de cada cliente, do diagnóstico à entrega.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <a href="#solar" class="service solar-card">
+        <span class="service-number">01 / ENERGIA</span>
+        <h3>Energia solar</h3>
+        <p>Geração própria, eficiência energética e
+          planejamento financeiro de longo prazo.</p>
+        <span class="service-link">Conhecer solução →</span>
+      </a>
+
+      <a href="mailto:vendas@portugalengenharia.com.br?subject=Solicitação%20-%20Projeto%20elétrico"
+        class="service">
+        <span class="service-number">02 / PROJETOS</span>
+        <h3>Projetos elétricos</h3>
+        <p>Engenharia de baixa e média tensão,
+          dimensionamento e infraestrutura elétrica.</p>
+        <span class="service-link">Solicitar atendimento →</span>
+      </a>
+
+      <a href="mailto:vendas@portugalengenharia.com.br?subject=Solicitação%20-%20Perícias%20e%20laudos"
+        class="service">
+        <span class="service-number">03 / DIAGNÓSTICO</span>
+        <h3>Perícias e laudos</h3>
+        <p>Investigação técnica, análise de falhas,
+          pareceres e documentação especializada.</p>
+        <span class="service-link">Solicitar atendimento →</span>
+      </a>
+
+      <a href="mailto:vendas@portugalengenharia.com.br?subject=Solicitação%20-%20Instalações"
+        class="service">
+        <span class="service-number">04 / EXECUÇÃO</span>
+        <h3>Instalações elétricas</h3>
+        <p>Infraestrutura residencial, comercial
+          e industrial com responsabilidade técnica.</p>
+        <span class="service-link">Solicitar atendimento →</span>
+      </a>
+
+      <a href="mailto:vendas@portugalengenharia.com.br?subject=Solicitação%20-%20Regularização"
+        class="service">
+        <span class="service-number">05 / CONFORMIDADE</span>
+        <h3>Regularização</h3>
+        <p>Adequações técnicas, documentação,
+          segurança e conformidade das instalações.</p>
+        <span class="service-link">Solicitar atendimento →</span>
+      </a>
+
+      <a href="mailto:vendas@portugalengenharia.com.br?subject=Solicitação%20-%20Manutenção"
+        class="service">
+        <span class="service-number">06 / CONFIABILIDADE</span>
+        <h3>Manutenção e inspeções</h3>
+        <p>Prevenção de falhas, diagnóstico
+          e confiabilidade dos sistemas elétricos.</p>
+        <span class="service-link">Solicitar atendimento →</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="solar" style="padding-top:0">
+  <div class="container">
+
+    <div class="solar-banner">
+
+      <div class="eyebrow">Investimento inteligente</div>
+
+      <h2>
+        O sol nasce todos os dias.<br>
+        Faça dele seu aliado.
+      </h2>
+
+      <p>
+        Descubra o potencial de geração do seu imóvel
+        e planeje seu investimento em energia solar
+        com uma análise financeira de até 25 anos.
+      </p>
+
+      <a href="../" class="button">
+        Acessar simulador atual →
+      </a>
+
+      <p style="font-size:11px;margin-top:15px">
+        Novo simulador integrado em desenvolvimento.
+      </p>
+
+    </div>
+  </div>
+</section>
+
+<section class="about" id="empresa">
+  <div class="container about-grid">
+
+    <div>
+      <div class="eyebrow">Conheça a 7PE</div>
+
+      <h2>Mais do que energia.<br>Engenharia.</h2>
+
+      <p>
+        A Portugal Engenharia Elétrica reúne
+        experiência em infraestrutura, projetos,
+        instalações e gerenciamento de empreendimentos.
+      </p>
+
+      <p>
+        Nossa atuação é fundamentada em conhecimento
+        técnico, planejamento, segurança e transparência.
+      </p>
+
+      <a class="button button-outline"
+        href="../carlos-portugal/portfolio/">
+        Conheça nossa experiência →
+      </a>
+    </div>
+
+    <div class="technical-panel">
+      <div class="eyebrow">Responsabilidade técnica</div>
+
+      <h3>Carlos Eduardo Silva Portugal</h3>
+
+      <div class="technical-item">
+        Engenharia Elétrica — PUC-Campinas
+      </div>
+
+      <div class="technical-item">
+        MBA em Gestão Empresarial — FGV
+      </div>
+
+      <div class="technical-item">
+        Infraestrutura e gerenciamento de projetos
+      </div>
+
+      <div class="technical-item">
+        Engenharia de baixa e média tensão
+      </div>
+
+      <div class="technical-item">
+        Soluções energéticas e diagnóstico técnico
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="contato">
+  <div class="container">
+
+    <div class="eyebrow">Vamos construir juntos</div>
+
+    <h2>Qual é o seu próximo desafio?</h2>
+
+    <p style="color:var(--muted);margin-bottom:30px">
+      Converse diretamente com nossa engenharia.
+    </p>
+
+    <div class="actions">
+
+      <a class="button"
+        href="mailto:vendas@portugalengenharia.com.br">
+        Enviar e-mail →
+      </a>
+
+      <a class="button button-outline"
+        href="https://wa.me/5519995454370"
+        target="_blank" rel="noopener">
+        Conversar pelo WhatsApp →
+      </a>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+
+    <div>
+      <strong style="color:white">
+        Portugal Engenharia Elétrica
+      </strong>
+      <p>Soluções elétricas inteligentes.</p>
+      <p>Valinhos — São Paulo — Brasil</p>
+    </div>
+
+    <div>
+      <p>vendas@portugalengenharia.com.br</p>
+      <p>© <span id="year"></span> 7PE.</p>
+      <p>Todos os direitos reservados.</p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+function toggleMenu(button) {
+  const menu = document.getElementById('menu');
+  const open = menu.classList.toggle('open');
+  button.setAttribute('aria-expanded', String(open));
+}
+
+document.querySelectorAll('#menu a').forEach(link => {
+  link.addEventListener('click', () => {
+    document.getElementById('menu').classList.remove('open');
+    document.querySelector('.mobile-toggle')
+      .setAttribute('aria-expanded', 'false');
+  });
+});
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
