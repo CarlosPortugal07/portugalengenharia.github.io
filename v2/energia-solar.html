@@ -212,10 +212,42 @@ p {
   grid-column:1/-1;
 }
 
-label {
+label,legend {
   font-size:13px;
   font-weight:700;
 }
+
+.delivery { border:0; padding:0; margin:0; min-width:0; }
+.delivery legend { margin-bottom:12px; }
+.delivery-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+.delivery-option { position:relative; cursor:pointer; }
+.delivery-option input { position:absolute; width:1px; height:1px; opacity:0; }
+.delivery-option span {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  text-align:center; gap:5px; padding:13px 6px; min-height:76px;
+  background:#080e0b; border:1px solid var(--border); border-radius:7px;
+  font-size:12px; color:var(--muted); transition:border-color .2s,background .2s;
+}
+.delivery-option .delivery-icon { font-size:20px; line-height:1; color:var(--green); }
+.delivery-option input:checked + span { border-color:var(--green); background:#0e3021; color:#fff; }
+.delivery-option input:focus-visible + span { outline:2px solid var(--green); outline-offset:3px; }
+#status:not(:empty) { padding:12px; background:#080e0b; border:1px solid var(--border); border-radius:6px; }
+#status[data-state="sucesso"] { color:#a6f5c7; border-color:#278555; }
+#status[data-state="erro"],#status[data-state="aviso"] { color:#ffdaa3; border-color:#986c32; }
+.proposal-toast {
+  position:fixed; top:20px; right:20px; z-index:9999; width:min(450px,calc(100% - 40px));
+  padding:20px; border-radius:11px; border:1px solid #2c8d5f; background:#10271c;
+  color:#f1f7f3; box-shadow:0 12px 45px #0009; display:flex; gap:14px; align-items:flex-start;
+}
+.proposal-toast[hidden] { display:none; }
+.proposal-toast[data-state="erro"],.proposal-toast[data-state="aviso"] { background:#2d261a; border-color:#986c32; }
+.proposal-toast .toast-icon { color:var(--green); font-size:25px; font-weight:800; }
+.proposal-toast[data-state="erro"] .toast-icon,.proposal-toast[data-state="aviso"] .toast-icon { color:#ffce86; }
+.proposal-toast strong { font-size:17px; }
+.proposal-toast p { font-size:14px; margin:5px 0 0; color:#e5f2e9; }
+.proposal-toast button { background:transparent; color:#fff; border:0; cursor:pointer; font-size:22px; margin-left:auto; padding:0 4px; }
+.proposal-frame { display:none; width:100%; min-height:180px; border:1px solid var(--border); border-radius:8px; margin-top:15px; background:#080e0b; }
+.proposal-frame.recovery { display:block; }
 
 input,select {
   width:100%;
@@ -420,17 +452,27 @@ footer a {
 <h2>Solicite sua proposta</h2>
 <p>Preencha os dados para personalizar seu atendimento.</p>
 <form id="solarForm" method="POST" action="https://script.google.com/macros/s/AKfycbzYHloeQAjjL0GVsmcCPcl-xSz5O8rUqWbiodoQWiPoyElqsS9mOn4H8tMh-nC7Zmjh/exec">
+<input type="hidden" name="request_id" id="requestId">
 <div class="form-grid">
 <div class="field full">
 <label for="nome">Nome completo</label>
 <input id="nome" name="nome" autocomplete="name" placeholder="Seu nome completo" maxlength="120" required>
 </div>
+<fieldset class="field full delivery">
+<legend>Como deseja receber sua proposta? *</legend>
+<div class="delivery-options">
+<label class="delivery-option"><input type="radio" name="preferencia" value="email" required><span><b class="delivery-icon" aria-hidden="true">✉</b>E-mail</span></label>
+<label class="delivery-option"><input type="radio" name="preferencia" value="whatsapp" required><span><b class="delivery-icon" aria-hidden="true">☎</b>WhatsApp</span></label>
+<label class="delivery-option"><input type="radio" name="preferencia" value="ambos" required><span><b class="delivery-icon" aria-hidden="true">✉ + ☎</b>Ambos</span></label>
+</div>
+<p class="notice" id="deliveryHint" style="margin:0">Escolha o canal por onde deseja receber seu PDF.</p>
+</fieldset>
 <div class="field full">
-<label for="email">E-mail</label>
-<input id="email" name="email" type="email" autocomplete="email" placeholder="seu@email.com.br" maxlength="254" required>
+<label for="email" id="emailLabel">E-mail</label>
+<input id="email" name="email" type="email" autocomplete="email" placeholder="seu@email.com.br" maxlength="254">
 </div>
 <div class="field">
-<label for="whatsapp">WhatsApp</label>
+<label for="whatsapp">WhatsApp com DDD *</label>
 <input id="whatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="(19) 99999-9999" maxlength="30" required>
 </div>
 <div class="field">
@@ -471,6 +513,7 @@ footer a {
 </div>
 </div>
 </form>
+<iframe class="proposal-frame" id="proposalResponse" name="proposalResponse" title="Confirmação da solicitação"></iframe>
 </div>
 </div>
 </section>
@@ -516,6 +559,11 @@ footer a {
 <p><a href="./">Voltar à página inicial</a> &nbsp; | &nbsp; <a href="../carlos-portugal/portfolio/">Portfólio profissional</a>
 </p>
 </footer>
+<div class="proposal-toast" id="proposalToast" role="status" aria-live="polite" hidden>
+<span class="toast-icon" id="toastIcon" aria-hidden="true">✓</span>
+<div><strong id="toastTitle"></strong><p id="toastMessage"></p></div>
+<button type="button" id="toastClose" aria-label="Fechar mensagem">×</button>
+</div>
 <script>
 const $ = id => document.getElementById(id);
 const PARAMETROS = {tarifa:1.00,hsp:5.137,eficiencia:0.80,moduloWp:620,dias:30};
@@ -533,17 +581,125 @@ function calcularSistema(){
   return {consumo,potencia,modulos,geracao};
 }
 $('conta').addEventListener('input',calcularSistema);$('consumo').addEventListener('input',calcularSistema);
-const form=$('solarForm');const botao=form.querySelector('button[type="submit"]');let enviando=false;
+const form=$('solarForm');
+const botao=form.querySelector('button[type="submit"]');
+const status=$('status');
+const frame=$('proposalResponse');
+const toast=$('proposalToast');
+const originalLabel=botao.textContent;
+let enviando=false, requestAtivo='', limiteTimer=null, toastTimer=null;
+
+function preferenciaSelecionada(){
+  return form.querySelector('input[name="preferencia"]:checked')?.value || '';
+}
+function ajustarCanal(){
+  const pref=preferenciaSelecionada();
+  const emailObrigatorio=pref==='email'||pref==='ambos';
+  $('email').required=emailObrigatorio;
+  $('emailLabel').textContent=emailObrigatorio?'E-mail *':'E-mail (opcional)';
+  $('deliveryHint').textContent=pref==='whatsapp'
+    ? 'Nossa equipe encaminhará o PDF pelo WhatsApp informado.'
+    : pref==='ambos'
+      ? 'Receba o PDF por e-mail e também por WhatsApp, via nossa equipe.'
+      : pref==='email'
+        ? 'Sua proposta será enviada ao e-mail informado.'
+        : 'Escolha o canal por onde deseja receber seu PDF.';
+}
+form.querySelectorAll('input[name="preferencia"]').forEach(input=>input.addEventListener('change',ajustarCanal));
+ajustarCanal();
+
+function exibirStatus(estado,mensagem,notificar=false){
+  status.dataset.state=estado;
+  status.textContent=mensagem;
+  if(!notificar)return;
+  toast.dataset.state=estado;
+  $('toastIcon').textContent=estado==='sucesso'?'✓':'!';
+  $('toastTitle').textContent=estado==='sucesso'?'Solicitação concluída':estado==='aviso'?'Atenção':'Não foi possível concluir';
+  $('toastMessage').textContent=mensagem;
+  toast.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>toast.hidden=true,9000);
+}
+$('toastClose').addEventListener('click',()=>{toast.hidden=true;clearTimeout(toastTimer);});
+function resetTurnstile(){
+  if(window.turnstile){
+    try{window.turnstile.reset();}catch(e){console.warn('Recarregue a verificação de segurança.');}
+  }
+}
+function liberarFormulario(){
+  enviando=false;
+  botao.disabled=false;
+  botao.textContent=originalLabel;
+  form.removeAttribute('aria-busy');
+}
+function origemGoogleConfiavel(origem){
+  try{
+    const u=new URL(origem);
+    return u.protocol==='https:' && (
+      u.hostname==='script.google.com' ||
+      u.hostname==='script.googleusercontent.com' ||
+      /^[a-z0-9-]+-script\.googleusercontent\.com$/i.test(u.hostname)
+    );
+  }catch(e){return false;}
+}
+
+window.addEventListener('message',event=>{
+  const d=event.data;
+  if(!enviando || !origemGoogleConfiavel(event.origin) || !d ||
+    d.tipo!=='7PE_PROPOSTA_RESULTADO' || d.requestId!==requestAtivo ||
+    !['sucesso','erro','aviso'].includes(d.estado) || typeof d.mensagem!=='string')return;
+  clearTimeout(limiteTimer);
+  requestAtivo='';
+  frame.classList.remove('recovery');
+  liberarFormulario();
+  if(d.estado==='sucesso'){
+    form.reset();ajustarCanal();calcularSistema();
+  }
+  resetTurnstile();
+  exibirStatus(d.estado,d.mensagem,true);
+});
+
 form.addEventListener('submit',function(event){
   if(enviando){event.preventDefault();return;}
-  if(!calcularSistema()||Number($('conta').value)<=0){event.preventDefault();$('status').textContent='Informe o valor médio da sua conta de energia.';return;}
+  if(!calcularSistema()||Number($('conta').value)<=0){event.preventDefault();exibirStatus('erro','Informe o valor médio da sua conta de energia.');return;}
+  const pref=preferenciaSelecionada();
+  if(!['email','whatsapp','ambos'].includes(pref)){event.preventDefault();exibirStatus('erro','Escolha como deseja receber a proposta.');return;}
   const telefone=$('whatsapp').value.replace(/\D/g,'');
-  if(!(/^(?:\d{10,11}|55\d{10,11})$/.test(telefone))){event.preventDefault();$('status').textContent='Informe um WhatsApp válido com DDD.';$('whatsapp').focus();return;}
+  if(!(/^(?:\d{10,11}|55\d{10,11})$/.test(telefone))){event.preventDefault();exibirStatus('erro','Informe um WhatsApp válido com DDD.');$('whatsapp').focus();return;}
   const token=form.querySelector('[name="cf-turnstile-response"]');
-  if(!token||!token.value){event.preventDefault();$('status').textContent='Aguarde a verificação de segurança. Se necessário, recarregue a página.';return;}
-  enviando=true;botao.disabled=true;botao.textContent='Gerando sua proposta personalizada...';$('status').textContent='Estamos preparando seu documento. Aguarde e não feche esta página.';
+  if(!token||!token.value){event.preventDefault();exibirStatus('erro','Aguarde a verificação de segurança. Se necessário, recarregue a página.');return;}
+  // POST tradicional, mas direcionado para um iframe; o resultado validado retorna por postMessage.
+  if(window.crypto && typeof window.crypto.getRandomValues==='function'){
+    requestAtivo=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+    $('requestId').value=requestAtivo;
+    form.target=frame.name;
+    frame.classList.remove('recovery');
+    clearTimeout(limiteTimer);
+    limiteTimer=setTimeout(()=>{
+      // Não presume sucesso ou reenvia automaticamente; exibe a resposta alternativa do servidor.
+      frame.classList.add('recovery');
+      exibirStatus('aviso','A confirmação está demorando. Confira o retorno abaixo e seu canal de recebimento antes de solicitar novamente.',true);
+      liberarFormulario();
+      requestAtivo='';
+      resetTurnstile();
+    },150000);
+  } else {
+    // Fallback: browser antigo usa o POST normal, sem inventar confirmação.
+    $('requestId').value='';
+    form.removeAttribute('target');
+  }
+  enviando=true;botao.disabled=true;form.setAttribute('aria-busy','true');
+  botao.textContent='Gerando sua proposta personalizada...';
+  exibirStatus('processando','Estamos preparando seu documento. Aguarde e não feche esta página.');
 });
-window.addEventListener('pageshow',function(event){enviando=false;botao.disabled=false;botao.textContent='Receber minha proposta personalizada →';if(event.persisted){$('status').textContent='';if(window.turnstile)window.turnstile.reset();}calcularSistema();});
+window.addEventListener('pageshow',function(event){
+  if(event.persisted){
+    clearTimeout(limiteTimer);requestAtivo='';liberarFormulario();
+    status.textContent='';resetTurnstile();
+  }
+  ajustarCanal();calcularSistema();
+});
 </script>
  </body>
 </html>
+
