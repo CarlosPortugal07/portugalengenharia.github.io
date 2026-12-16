@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="theme-color" content="#080e0b">
+<meta property="og:title" content="Sua proposta de energia solar | Portugal Engenharia Elétrica">
+<meta property="og:description" content="Acesse o seu orçamento personalizado da 7PE.">
+<meta property="og:type" content="website">
+<title>Sua proposta de energia solar | 7PE</title>
+<link rel="icon" href="../../favicon.ico.png">
+<style>
+:root{color-scheme:dark;--bg:#080e0b;--panel:#101d16;--green:#00dc89;--muted:#a9bdb1;--border:#294336}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse at 60% 0%,#10291b 0%,var(--bg) 52%);color:#f1f7f3;margin:0;font:16px/1.6 system-ui,-apple-system,sans-serif;min-height:100vh;display:flex;flex-direction:column}
+header{border-bottom:1px solid var(--border);padding:22px max(6%,24px);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.logo{width:232px;max-width:58%;height:auto;display:block}a{color:#8de5b5;text-decoration:none}a:hover{text-decoration:underline}
+header a:last-child{font-size:13px;font-weight:650;white-space:nowrap}
+main{width:min(100% - 40px,660px);margin:auto;padding:38px 0}
+.card{padding:clamp(24px,6vw,44px);border:1px solid var(--border);border-radius:18px;background:linear-gradient(135deg,#14251b,#101d16);box-shadow:0 25px 85px #0006}
+.illustration{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;border:2px solid #678a77;padding:4px;width:102px;height:66px;background:#12281c;border-radius:3px;box-shadow:0 0 28px #00dc8920;margin-bottom:23px}
+.illustration b{display:block;border-radius:2px;border:1px solid #296c4c;background:repeating-linear-gradient(0deg,#0a5233 0,#0a5233 3px,#26ba76 4px,#0a5233 5px)}
+h1{font-size:clamp(28px,6vw,39px);line-height:1.16;letter-spacing:-.035em;margin:0 0 14px}
+p{margin:0;color:var(--muted)}.description{font-size:16px}
+.action{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px 18px;border-radius:9px;border:0;background:var(--green);color:#071a10;text-decoration:none;font-weight:800;font-size:16px;cursor:pointer;margin-top:25px;text-align:center}
+.action:hover{background:#27e69d;text-decoration:none}.action:disabled{opacity:.6;cursor:wait}
+[hidden]{display:none!important}.status{font-size:14px;margin-top:12px;min-height:24px;overflow-wrap:anywhere}
+.status[data-state="error"]{color:#ffce9a}.status[data-state="ready"]{color:#9af1be}
+.status[data-state="loading"]:before{content:"";display:inline-block;width:13px;height:13px;border:2px solid #557964;border-top-color:var(--green);border-radius:100%;vertical-align:-2px;margin-right:8px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.status[data-state="loading"]:before{animation:none}}
+.support{border-top:1px solid var(--border);padding-top:20px;margin-top:24px;display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:650}
+footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 20px 30px}
+#downloadBridge{display:none}
+@media(max-width:420px){header{padding:18px 20px}header a:last-child{font-size:12px}main{width:calc(100% - 30px)}.card{padding:24px}.status{font-size:13px}}
+</style>
+</head>
+<body>
+<header><img src="../../Logo.png" class="logo" alt="Portugal Engenharia Elétrica"><a href="../">Visitar nosso site &rarr;</a></header>
+<main>
+<section class="card" aria-labelledby="title">
+<div class="illustration" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>
+<h1 id="title">Sua proposta de energia solar</h1>
+<p class="description" id="description">Veja seu dimensionamento, investimento e estimativa de economia no documento personalizado pela 7PE.</p>
+<button class="action" id="prepare" type="button">Baixar proposta em PDF &darr;</button>
+<a class="action" id="save" hidden>Salvar PDF no dispositivo &darr;</a>
+<p class="status" id="status" role="status" aria-live="polite">Link válido por 15 dias a partir da emissão.</p>
+<div class="support"><a href="https://wa.me/5519995454370" target="_blank" rel="noopener noreferrer">Falar com a 7PE &rarr;</a><a href="../energia-solar.html">Solicitar nova proposta &rarr;</a></div>
+</section>
+</main>
+<footer>Portugal Engenharia Elétrica &bull; Soluções elétricas inteligentes.</footer>
+<iframe id="downloadBridge" title="Processamento seguro do documento" aria-hidden="true" referrerpolicy="no-referrer"></iframe>
+<noscript><p style="padding:20px">Ative o JavaScript para baixar o documento ou entre em contato com a 7PE.</p></noscript>
+<script>
+'use strict';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbzYHloeQAjjL0GVsmcCPcl-xSz5O8rUqWbiodoQWiPoyElqsS9mOn4H8tMh-nC7Zmjh/exec';
+const $=id=>document.getElementById(id);
+const token=location.hash.slice(1);
+const button=$('prepare'), save=$('save'), status=$('status'), frame=$('downloadBridge');
+let activeId='', timer=null, blobUrl='';
+const validToken=/^[a-f0-9]{32}$/.test(token)||/^[A-Za-z0-9_-]{10,160}\.\d{10,12}\.[A-Za-z0-9_-]{43}$/.test(token);
+function trustedOrigin(origin){
+  try{const url=new URL(origin);return url.protocol==='https:'&&(url.hostname==='script.google.com'||url.hostname==='script.googleusercontent.com'||/^[a-z0-9-]+-script\.googleusercontent\.com$/i.test(url.hostname));}
+  catch(_){return false;}
+}
+function finish(){
+  clearTimeout(timer);activeId='';frame.removeAttribute('src');
+}
+function fail(message){
+  finish();status.dataset.state='error';status.textContent=message||'Não foi possível carregar o PDF. Tente novamente ou fale com a 7PE.';
+  button.disabled=false;button.textContent='Tentar novamente';button.hidden=false;
+}
+if(!validToken){
+  $('title').textContent='Link indisponível';
+  $('description').textContent='Abra o link completo recebido no WhatsApp ou solicite uma nova proposta.';
+  button.hidden=true;status.hidden=true;
+}
+button.addEventListener('click',()=>{
+  if(!validToken||activeId)return;
+  if(!window.crypto||typeof crypto.getRandomValues!=='function'){fail('Seu navegador não oferece suporte ao download seguro. Abra o link em outro navegador.');return;}
+  activeId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  button.disabled=true;button.textContent='Preparando o PDF...';status.dataset.state='loading';status.textContent='Validando o link e carregando seu documento.';
+  timer=setTimeout(()=>fail('O carregamento está demorando. Tente novamente ou fale com a 7PE.'),90000);
+  const url=new URL(ENDPOINT);url.searchParams.set('bridge','1');url.searchParams.set('rid',activeId);url.searchParams.set('p',token);
+  frame.src=url.href;
+});
+window.addEventListener('message',event=>{
+  const d=event.data;if(!activeId||!trustedOrigin(event.origin)||!d||d.tipo!=='7PE_PDF_RESULTADO'||d.requestId!==activeId)return;
+  if(!d.ok){fail(typeof d.mensagem==='string'?d.mensagem:'Link inválido ou expirado.');return;}
+  try{
+    if(typeof d.pdf!=='string'||d.pdf.length>14*1024*1024||typeof d.nome!=='string')throw Error('Resposta inválida');
+    const decoded=atob(d.pdf), bytes=new Uint8Array(decoded.length);
+    if(!decoded.startsWith('%PDF-')||decoded.length>10*1024*1024)throw Error('Conteúdo inválido');
+    for(let i=0;i<decoded.length;i++)bytes[i]=decoded.charCodeAt(i);
+    if(blobUrl)URL.revokeObjectURL(blobUrl);
+    blobUrl=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
+    save.href=blobUrl;save.download=d.nome.replace(/[\\/\u0000-\u001f]/g,'_').slice(0,180)||'7PE - Proposta Solar.pdf';
+    save.hidden=false;button.hidden=true;status.dataset.state='ready';status.textContent='Seu PDF está pronto. Se o download não iniciar, toque em Salvar PDF no dispositivo.';
+    finish();save.click();
+  }catch(_){fail('Não foi possível preparar o PDF. Tente novamente ou fale com a 7PE.');}
+});
+window.addEventListener('pagehide',()=>{if(blobUrl)URL.revokeObjectURL(blobUrl);});
+</script>
+</body>
+</html>
