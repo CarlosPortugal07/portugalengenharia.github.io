@@ -426,11 +426,18 @@ footer a {
   }
 }
 
+
+/* Institutional wordmark: retain original artwork and add registered mark. */
+.logo-brand { display: inline-flex; align-items: flex-start; gap: 4px; min-width: 0; max-width: 100%; }
+.logo-brand img { display: block; height: auto; min-width: 0; flex-shrink: 1; }
+.registered-mark { color: #9bb8aa; font-family: Arial, sans-serif; font-size: 12px; font-weight: 600; line-height: 1; flex: 0 0 auto; margin-top: 1px; }
+@media (max-width: 768px) { .registered-mark { font-size: 10px; } }
+@media (min-width: 1100px) { .logo img { width: 322px; } }
 </style>
  </head>
  <body>
 <header>
-<div class="nav"><a class="logo" href="./"><img src="../Logo.png" alt="7PE Portugal Engenharia Elétrica"></a>
+<div class="nav"><a class="logo logo-brand" href="./"><img src="../Logo.png" alt="7PE Portugal Engenharia Elétrica"><sup class="registered-mark" aria-label="Marca registrada">&reg;</sup></a>
 <nav><a href="./">Início</a><a href="./#solucoes">Soluções</a><a href="#simulador">Simulador</a><a href="#etapas">Como funciona</a><a href="../carlos-portugal/portfolio/">Portfólio</a>
 </nav>
 </div>

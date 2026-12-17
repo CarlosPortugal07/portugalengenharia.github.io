@@ -33,10 +33,19 @@ p{margin:0;color:var(--muted)}.description{font-size:16px}
 footer{text-align:center;font-size:12px;color:var(--muted);padding:18px 20px 30px}
 #downloadBridge{display:none}
 @media(max-width:420px){header{padding:18px 20px}header a:last-child{font-size:12px}main{width:calc(100% - 30px)}.card{padding:24px}.status{font-size:13px}}
+
+/* Institutional wordmark: retain original artwork and add registered mark. */
+.logo-brand { display: inline-flex; align-items: flex-start; gap: 4px; min-width: 0; max-width: 100%; }
+.logo-brand img { display: block; height: auto; min-width: 0; flex-shrink: 1; }
+.registered-mark { color: #9bb8aa; font-family: Arial, sans-serif; font-size: 12px; font-weight: 600; line-height: 1; flex: 0 0 auto; margin-top: 1px; }
+@media (max-width: 768px) { .registered-mark { font-size: 10px; } }
+.logo-brand { max-width: 58%; }
+.logo-brand .logo { max-width: 100%; }
+@media (min-width: 769px) { .logo-brand .logo { width: 267px; } }
 </style>
 </head>
 <body>
-<header><img src="../../Logo.png" class="logo" alt="Portugal Engenharia Elétrica"><a href="../">Visitar nosso site &rarr;</a></header>
+<header><span class="logo-brand"><img src="../../Logo.png" class="logo" alt="Portugal Engenharia Elétrica"><sup class="registered-mark" aria-label="Marca registrada">&reg;</sup></span><a href="../">Visitar nosso site &rarr;</a></header>
 <main>
 <section class="card" aria-labelledby="title">
 <div class="illustration" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div>

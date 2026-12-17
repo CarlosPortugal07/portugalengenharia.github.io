@@ -660,6 +660,13 @@ footer {
     max-height: 65px;
   }
 }
+
+/* Institutional wordmark: retain original artwork and add registered mark. */
+.logo-brand { display: inline-flex; align-items: flex-start; gap: 4px; min-width: 0; max-width: 100%; }
+.logo-brand img { display: block; height: auto; min-width: 0; flex-shrink: 1; }
+.registered-mark { color: #9bb8aa; font-family: Arial, sans-serif; font-size: 12px; font-weight: 600; line-height: 1; flex: 0 0 auto; margin-top: 1px; }
+@media (max-width: 768px) { .registered-mark { font-size: 10px; } }
+@media (min-width: 1100px) { .logo img { width: 322px; } }
 </style>
 </head>
 
@@ -667,8 +674,8 @@ footer {
 
 <header>
   <nav class="container">
-    <a class="logo" href="#inicio">
-      <img src="/Logo.png" alt="Portugal Engenharia Elétrica">
+    <a class="logo logo-brand" href="#inicio">
+      <img src="/Logo.png" alt="Portugal Engenharia Elétrica"><sup class="registered-mark" aria-label="Marca registrada">&reg;</sup>
     </a>
 
     <button class="mobile-toggle"
