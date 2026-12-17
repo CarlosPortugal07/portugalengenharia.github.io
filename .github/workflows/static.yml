@@ -69,6 +69,15 @@ jobs:
             fi
           done
 
+      - name: Publish 7PE V2 as the main homepage
+        run: |
+          test -f dist/public/proposta.html
+          test -f dist/public/v2/index.html
+          test -f dist/public/v2/energia-solar.html
+          test -f dist/public/v2/solicitar-servico.html
+          test -f dist/public/v2/p/index.html
+          cp dist/public/v2/index.html dist/public/index.html
+
       - name: Preserve custom domain
         run: |
           if [ -f CNAME ]; then cp CNAME dist/public/CNAME; fi
