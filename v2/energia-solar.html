@@ -465,7 +465,7 @@ footer a {
 <h2>Quanto você pode gerar?</h2>
 <p>Informe o valor médio da sua conta de energia e, se souber, seu consumo mensal para conhecer o potencial preliminar de um sistema fotovoltaico.</p>
 <div class="result-grid" aria-live="polite">
-<div class="result"><span>Consumo mensal estimado</span><strong id="rConsumo">—</strong>
+<div class="result"><span>Consumo mensal utilizado</span><strong id="rConsumo">—</strong>
 </div>
 <div class="result"><span>Potência sugerida</span><strong id="rPotencia">—</strong>
 </div>
@@ -474,7 +474,8 @@ footer a {
 <div class="result"><span>Geração mensal estimada</span><strong id="rGeracao">—</strong>
 </div>
 </div>
-<p class="notice">Dimensionamento preliminar ilustrativo. Considera tarifa de referência de R$ 1,00/kWh, módulos de 620 Wp, irradiação equivalente de 5,137 horas/dia e perdas de 20%. Os parâmetros reais dependem da localização, fatura, instalação e condições do imóvel.</p>
+<p id="rBase" class="notice" role="status" aria-live="polite">Informe o valor médio da conta de energia ou o consumo em kWh para simular.</p>
+<p class="notice">Pré-dimensionamento ilustrativo com inversor string. Considera tarifa de referência de R$ 1,00/kWh, módulos de 620 Wp, irradiação equivalente de 5,137 horas/dia e perdas de 20%. Os parâmetros reais dependem da localização, fatura, instalação e condições do imóvel.</p>
 <h3>Uma solução completa</h3>
 <p>Projeto elétrico, fornecimento de equipamentos, instalação, homologação junto à concessionária, comissionamento e orientação ao cliente.</p>
 </div>
@@ -523,7 +524,7 @@ footer a {
 <input id="conta" name="conta" type="number" min="0.01" max="1000000" step="0.01" placeholder="1000" required>
 </div>
 <div class="field">
-<label for="consumo">Consumo (kWh/mês)</label>
+<label for="consumo">Consumo medido (kWh/mês) — opcional</label>
 <input id="consumo" name="consumo" type="number" min="0" max="1000000" step="0.01" placeholder="Opcional">
 </div>
 <div class="field full">
@@ -610,10 +611,19 @@ footer a {
 const $ = id => document.getElementById(id);
 const PARAMETROS = {tarifa:1.00,hsp:5.137,eficiencia:0.80,moduloWp:620,dias:30};
 function calcularSistema(){
-  const conta=Number($('conta').value)||0;
-  const informado=Number($('consumo').value)||0;
-  const consumo=informado>0?informado:conta/PARAMETROS.tarifa;
-  if(consumo<=0){['rConsumo','rPotencia','rModulos','rGeracao'].forEach(id=>$(id).textContent='—');return null;}
+  const conta=Number($('conta').value);
+  const informado=Number($('consumo').value);
+  const temMedido=Number.isFinite(informado)&&informado>0&&$('consumo').validity.valid;
+  const temConta=Number.isFinite(conta)&&conta>0&&$('conta').validity.valid;
+  const consumo=temMedido?informado:temConta?conta/PARAMETROS.tarifa:0;
+  if(consumo<=0){
+    ['rConsumo','rPotencia','rModulos','rGeracao'].forEach(id=>$(id).textContent='—');
+    $('rBase').textContent='Informe o valor médio da conta de energia ou o consumo em kWh para simular.';
+    return null;
+  }
+  $('rBase').textContent=temMedido
+    ? 'Base do cálculo: consumo mensal em kWh informado por você. O valor da conta permanece como referência comercial.'
+    : 'Base do cálculo: consumo estimado pela conta, considerando a tarifa de referência. Se você tiver o consumo em kWh da fatura, informe-o para melhorar a estimativa.';
   const fator=PARAMETROS.dias*PARAMETROS.hsp*PARAMETROS.eficiencia;
   const modulos=Math.ceil(consumo/fator*1000/PARAMETROS.moduloWp);
   const potencia=modulos*PARAMETROS.moduloWp/1000;
